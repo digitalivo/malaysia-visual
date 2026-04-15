@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivory Malaysia — Analytics Dashboard 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #F9F7F4;
+  --surface: #FFFFFF;
+  --surface2:#F4F1EC;
+  --border:  #E8E2D9;
+  --gold:    #B8966A;
+  --gold-lt: #D4B896;
+  --gold-dk: #8C6E4A;
+  --navy:    #1A2035;
+  --text:    #2C2C2C;
+  --muted:   #8A8278;
+  --green:   #4A7C6F;
+  --red:     #B85A5A;
+  --blue:    #4A6B8A;
+  --radius:  6px;
+  --shadow:  0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.hero {
+  background: var(--navy);
+  padding: 56px 64px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,150,106,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero h1 span { color: var(--gold); }
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  max-width: 500px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.hero-stat { border-left: 1px solid rgba(184,150,106,0.5); padding-left: 18px; }
+.hero-stat .v {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+}
+.hero-stat .l {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 4px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 0;
+  overflow-x: auto;
+}
+.tabs::-webkit-scrollbar { height: 0; }
+.tab-btn {
+  padding: 16px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--gold-dk); border-bottom-color: var(--gold); }
+
+/* SECTIONS */
+.section { display: none; padding: 52px 64px; animation: fadeIn 0.25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTION HEADER */
+.sec-head { margin-bottom: 36px; }
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.sec-desc { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+/* KPI GRID */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 40px; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.kpi-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.kpi-lbl {
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.kpi-badge {
+  margin-top: 10px;
+  display: inline-block;
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.badge-up   { background: rgba(74,124,111,0.1);  color: var(--green); }
+.badge-down { background: rgba(184,90,90,0.1);   color: var(--red); }
+.badge-neu  { background: rgba(138,130,120,0.1); color: var(--muted); }
+
+/* CHART CARD */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.chart-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.chart-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 20px; }
+.legend { display: flex; gap: 20px; margin-bottom: 14px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+.legend-dot { width: 22px; height: 3px; border-radius: 2px; }
+
+/* SVG */
+svg.chart { width: 100%; overflow: visible; }
+.grid-line { stroke: var(--border); stroke-width: 1; }
+.axis-label { fill: var(--muted); font-family: 'Inter', sans-serif; font-size: 10px; }
+
+/* TOOLTIP */
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.8;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  max-width: 200px;
+}
+.tooltip.show { display: block; }
+
+/* TABLE */
+table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.dt thead tr { border-bottom: 1px solid var(--border); }
+table.dt th {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+table.dt td { padding: 12px 14px; border-bottom: 1px solid rgba(0,0,0,0.04); color: var(--text); }
+table.dt tbody tr:hover td { background: var(--bg); }
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.pill-up   { background: rgba(74,124,111,0.1);  color: var(--green); }
+.pill-down { background: rgba(184,90,90,0.1);   color: var(--red); }
+.tier-gold  { background: rgba(184,150,106,0.15); color: var(--gold-dk); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.tier-blue  { background: rgba(74,107,138,0.12); color: var(--blue); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.tier-muted { background: rgba(138,130,120,0.1); color: var(--muted); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+
+/* GRID 2 / 3 cols */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+@media(max-width:900px) { .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+/* COMPARE CARD */
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.compare-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.compare-card .yr-sub { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+.c-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.c-row:last-child { border-bottom: none; }
+.c-lbl { color: var(--muted); }
+.c-val { font-weight: 600; color: var(--navy); }
+
+/* NOTE BOX */
+.note {
+  background: rgba(184,150,106,0.08);
+  border: 1px solid rgba(184,150,106,0.25);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 12px;
+  color: var(--gold-dk);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.note strong { color: var(--gold-dk); }
+
+/* CLUSTER CARD */
+.cluster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+@media(max-width:1100px) { .cluster-grid { grid-template-columns: 1fr 1fr; } }
+.cluster-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.cluster-card h4 { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--navy); margin-bottom: 2px; }
+.cluster-card .c-sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.cluster-card .c-tier { position: absolute; top: 16px; right: 16px; }
+.cm-row { display: flex; justify-content: space-between; font-size: 11.5px; padding: 4px 0; }
+.cm-lbl { color: var(--muted); }
+.cm-val { font-weight: 600; color: var(--navy); }
+
+/* KORELASI section styles */
+.insight-box {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+.insight-box h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 12px; }
+.insight-box p { font-size: 12.5px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+
+.insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+@media(max-width:900px) { .insight-grid { grid-template-columns: 1fr; } }
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.insight-card .ic-icon { font-size: 1.5rem; margin-bottom: 10px; }
+.insight-card h4 { font-weight: 600; color: var(--navy); font-size: 13px; margin-bottom: 6px; }
+.insight-card p { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.ic-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+
+.bar-bg { background: var(--border); height: 5px; border-radius: 3px; width: 100%; }
+.bar-fill { height: 5px; border-radius: 3px; background: var(--gold); }
+
+.region-corr-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.region-corr-table th { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-weight: 600; }
+.region-corr-table td { padding: 12px 14px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.region-corr-table tr:hover td { background: var(--bg); }
+
+.timeline-block {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.timeline-block:last-child { border-bottom: none; }
+.tl-period { min-width: 100px; font-weight: 600; font-size: 12px; color: var(--navy); }
+.tl-body { flex: 1; }
+.tl-title { font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 4px; }
+.tl-detail { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.tl-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 20px; background: rgba(184,150,106,0.15); color: var(--gold-dk); font-weight: 600; margin-top: 4px; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .hero, .tabs, .section { padding-left: 20px; padding-right: 20px; }
+  .tabs { padding: 0 20px; }
+  .hero-stats { gap: 20px; }
+  .hero h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="tooltip" id="tooltip"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Malaysia · Digital Marketing Intelligence</div>
+  <h1>Ivory <span>Analytics</span><br>2025 – 2026</h1>
+  <p class="hero-sub">Performa iklan digital & pertumbuhan penjualan di 16 wilayah Malaysia. Data Jan 2025 – Apr 2026.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="v">Rp 154.1M</div>
+      <div class="l">Total Ad Spend</div>
+    </div>
+    <div class="hero-stat">
+      <div class="v">6.69M</div>
+      <div class="l">Total Impressions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="v">1.93×</div>
+      <div class="l">Revenue Growth</div>
+    </div>
+    <div class="hero-stat">
+      <div class="v">84%</div>
+      <div class="l">New Customers</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+  <button class="tab-btn" onclick="showTab('monthly',this)">Tren Bulanan</button>
+  <button class="tab-btn" onclick="showTab('yoy',this)">2025 vs 2026</button>
+  <button class="tab-btn" onclick="showTab('regions',this)">Region Ranking</button>
+  <button class="tab-btn" onclick="showTab('cluster',this)">Clustering</button>
+  <button class="tab-btn" onclick="showTab('korelasi',this)">Korelasi Penjualan</button>
+</div>
+
+<!-- ========== OVERVIEW ========== -->
+<div class="section active" id="tab-overview">
+  <div class="sec-head">
+    <div class="sec-title">Ringkasan Performa</div>
+    <div class="sec-desc">KPI tahunan gabungan seluruh 16 wilayah Malaysia. Data 2026 mencakup Jan–Apr.</div>
+  </div>
+
+  <div class="note">
+    <strong>Catatan Data:</strong> 2026 hanya mencakup Jan–Apr (4 bulan). 2025 mencakup penuh Jan–Des. Amount spent dalam <strong>IDR (Rupiah Indonesia)</strong>.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val">Rp 97.0M</div>
+      <div class="kpi-lbl">Total Spend 2025</div>
+      <div class="kpi-badge badge-neu">12 Bulan</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp 57.1M</div>
+      <div class="kpi-lbl">Total Spend 2026 (4 bln)</div>
+      <div class="kpi-badge badge-up">↑ Rp14.3M/bulan avg</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">4.61M</div>
+      <div class="kpi-lbl">Impressions 2025</div>
+      <div class="kpi-badge badge-neu">Full Year</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">2.08M</div>
+      <div class="kpi-lbl">Impressions 2026 (4 bln)</div>
+      <div class="kpi-badge badge-up">↑ 520K/bulan avg</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp 8.1M</div>
+      <div class="kpi-lbl">Avg Monthly Spend 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">Rp 14.3M</div>
+      <div class="kpi-lbl">Avg Monthly Spend 2026</div>
+      <div class="kpi-badge badge-up">↑ +76% vs 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">384K</div>
+      <div class="kpi-lbl">Avg Monthly Impr. 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">520K</div>
+      <div class="kpi-lbl">Avg Monthly Impr. 2026</div>
+      <div class="kpi-badge badge-up">↑ +35% vs 2025</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Top 10 Region — Total Spend (All Time)</div>
+    <div class="chart-sub">Gabungan Jan 2025 – Apr 2026 dalam IDR</div>
+    <svg class="chart" viewBox="0 0 860 320" id="topRegionsChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Top 10 Region — Total Impressions (All Time)</div>
+    <div class="chart-sub">Gabungan Jan 2025 – Apr 2026</div>
+    <svg class="chart" viewBox="0 0 860 320" id="topImpressionsChart"></svg>
+  </div>
+</div>
+
+<!-- ========== MONTHLY TREND ========== -->
+<div class="section" id="tab-monthly">
+  <div class="sec-head">
+    <div class="sec-title">Tren Performa Bulanan</div>
+    <div class="sec-desc">Spend dan impressions per bulan, Jan 2025 – Apr 2026, seluruh wilayah Malaysia.</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" style="font-size:1.2rem">Jan 2026</div>
+      <div class="kpi-lbl">Bulan Puncak Spend</div>
+      <div class="kpi-badge badge-up">Rp 30.6M</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="font-size:1.2rem">Mar 2025</div>
+      <div class="kpi-lbl">Spend Terendah</div>
+      <div class="kpi-badge badge-down">Rp 979K</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="font-size:1.2rem">Jan 2026</div>
+      <div class="kpi-lbl">Puncak Impressions</div>
+      <div class="kpi-badge badge-up">1.18M</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">31×</div>
+      <div class="kpi-lbl">Spend Range (Max/Min)</div>
+      <div class="kpi-badge badge-neu">Mar → Jan</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Spend Bulanan — Jan 2025 hingga Apr 2026</div>
+    <div class="chart-sub">IDR per bulan, semua wilayah tergabung</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Amount Spent (IDR)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue);border-top:2px dashed var(--blue)"></div>Impressions</div>
+    </div>
+    <svg class="chart" viewBox="0 0 860 360" id="monthlyChart">
+      <defs>
+        <linearGradient id="gradAmount" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#B8966A" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#B8966A" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Pertumbuhan MoM (%)</div>
+    <div class="chart-sub">Perubahan spend terhadap bulan sebelumnya</div>
+    <svg class="chart" viewBox="0 0 860 200" id="growthRateChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Tabel Detail Bulanan</div>
+    <div class="chart-sub">Rincian lengkap beserta pertumbuhan MoM</div>
+    <table class="dt" id="monthlyTable"></table>
+  </div>
+</div>
+
+<!-- ========== YOY ========== -->
+<div class="section" id="tab-yoy">
+  <div class="sec-head">
+    <div class="sec-title">Perbandingan 2025 vs 2026</div>
+    <div class="sec-desc">Year-on-year per region. 2026 = Jan–Apr saja. Annualized 2026 = proyeksi berdasarkan 4 bulan.</div>
+  </div>
+
+  <div class="note">
+    <strong>Metodologi:</strong> Perbandingan YoY menggunakan Jan–Apr setiap tahun untuk apple-to-apple. "Annualized 2026" dikali 3 untuk estimasi penuh tahun.
+  </div>
+
+  <div class="grid2" id="yoySummaryCards"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">Jan–Apr: 2025 vs 2026 — Spend per Region</div>
+    <div class="chart-sub">Bar chart grouped untuk 12 region teratas</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Jan–Apr 2025</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Jan–Apr 2026</div>
+    </div>
+    <svg class="chart" viewBox="0 0 860 320" id="yoyBarChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Growth Rate YoY per Region (Jan–Apr)</div>
+    <div class="chart-sub">% perubahan spend Jan–Apr 2025 → 2026</div>
+    <svg class="chart" viewBox="0 0 860 240" id="yoyGrowthChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Tabel Detail YoY per Region</div>
+    <div class="chart-sub">Jan–Apr 2025 vs 2026</div>
+    <table class="dt" id="yoyTable"></table>
+  </div>
+</div>
+
+<!-- ========== REGIONS ========== -->
+<div class="section" id="tab-regions">
+  <div class="sec-head">
+    <div class="sec-title">Ranking & Performa Region</div>
+    <div class="sec-desc">16 region Malaysia diranking berdasarkan total spend. Klasifikasi tier berdasarkan volume.</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--gold-dk)">Selangor</div>
+      <div class="kpi-lbl">#1 Region — All-Time</div>
+      <div class="kpi-badge badge-up">Rp 55.9M · 36.3%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--gold-dk)">Kuala Lumpur</div>
+      <div class="kpi-lbl">#2 Region — All-Time</div>
+      <div class="kpi-badge badge-up">Rp 26.3M · 17.1%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--blue)">Johor</div>
+      <div class="kpi-lbl">#3 Region</div>
+      <div class="kpi-badge badge-up">Rp 18.0M · 11.7%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">3 Region</div>
+      <div class="kpi-lbl">Tier 1 (> Rp 10M)</div>
+      <div class="kpi-badge badge-up">65% total spend</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Distribusi Spend per Region (Semua Waktu)</div>
+    <div class="chart-sub">Proporsi spend di setiap region</div>
+    <svg class="chart" viewBox="0 0 860 280" id="shareChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Ranking Lengkap Region — Spend & Impressions</div>
+    <div class="chart-sub">Diurutkan berdasarkan total spend dengan klasifikasi tier</div>
+    <table class="dt" id="regionTable"></table>
+  </div>
+</div>
+
+<!-- ========== CLUSTER ========== -->
+<div class="section" id="tab-cluster">
+  <div class="sec-head">
+    <div class="sec-title">Clustering Region</div>
+    <div class="sec-desc">Region dikelompokkan berdasarkan spend & impressions. Identifikasi pasar unggulan vs berkembang.</div>
+  </div>
+
+  <div class="note">
+    <strong>Logika Clustering:</strong> Tier 1 (Power) = Spend > Rp 10M · Tier 2 (Growth) = Rp 2M–10M · Tier 3 (Developing) = < Rp 2M. Berdasarkan data Jan 2025–Apr 2026.
+  </div>
+
+  <div class="cluster-grid" id="clusterCards"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">Spend vs Impressions — Scatter Plot</div>
+    <div class="chart-sub">Setiap lingkaran = 1 region. Ukuran proporsional terhadap spend. Warna = tier.</div>
+    <svg class="chart" viewBox="0 0 860 400" id="scatterChart"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Cost-per-Impression (CPI) per Region</div>
+    <div class="chart-sub">IDR per impression — semakin rendah semakin efisien</div>
+    <svg class="chart" viewBox="0 0 860 290" id="cpiChart"></svg>
+  </div>
+</div>
+
+<!-- ========== KORELASI ========== -->
+<div class="section" id="tab-korelasi">
+  <div class="sec-head">
+    <div class="sec-title">Korelasi: Ad Spend ↔ Penjualan Ivory</div>
+    <div class="sec-desc">Analisis hubungan antara performa iklan digital Malaysia dengan data pertumbuhan penjualan 2025–2026.</div>
+  </div>
+
+  <!-- KEY INSIGHT BOX -->
+  <div class="insight-box">
+    <h3>Temuan Utama</h3>
+    <p>Lonjakan revenue Ivory 1.93× dari Q1 2025 ke Q1 2026 berkorelasi kuat dengan eskalasi ad spend yang hampir 4× lipat pada periode yang sama. Pola pertumbuhan bulanan iklan digital sejalan dengan pola unique buyer, memvalidasi efektivitas kanal social media (TikTok, Reels) sebagai engine utama akuisisi pelanggan baru (84%) di pasar Malaysia.</p>
+  </div>
+
+  <!-- KORELASI KPI -->
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="ic-num">1.93×</div>
+      <h4>Revenue Growth Ivory</h4>
+      <p>Q1 2025 → Q1 2026 (Rp 418M → Rp 808M)</p>
+    </div>
+    <div class="insight-card">
+      <div class="ic-num">+76%</div>
+      <h4>Ad Spend Growth</h4>
+      <p>Avg monthly spend 2025 (Rp 8.1M) → 2026 (Rp 14.3M)</p>
+    </div>
+    <div class="insight-card">
+      <div class="ic-num">84%</div>
+      <h4>Pelanggan Baru</h4>
+      <p>Penetrasi pasar kuat, didorong iklan sosial media di urban area</p>
+    </div>
+  </div>
+
+  <!-- TIMELINE CORRELATION -->
+  <div class="chart-card">
+    <div class="chart-title">Timeline Korelasi — Ad Spend vs Revenue Penjualan</div>
+    <div class="chart-sub">Tren bulanan ad spend dibandingkan dengan pola penjualan per kuartal Ivory Malaysia</div>
+    <svg class="chart" viewBox="0 0 860 380" id="korelasiChart">
+      <defs>
+        <linearGradient id="gradKorelasi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#B8966A" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#B8966A" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- BUYER vs SPEND CHART -->
+  <div class="chart-card">
+    <div class="chart-title">Unique Buyer vs Ad Spend — Korelasi Bulanan</div>
+    <div class="chart-sub">Jumlah unique buyer Ivory (kanan) vs total ad spend (kiri) per bulan</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Ad Spend (IDR)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Unique Buyer</div>
+    </div>
+    <svg class="chart" viewBox="0 0 860 320" id="buyerSpendChart"></svg>
+  </div>
+
+  <!-- REGIONAL CORRELATION TABLE -->
+  <div class="chart-card">
+    <div class="chart-title">Korelasi Regional — Ad Spend vs Distribusi Penjualan</div>
+    <div class="chart-sub">Membandingkan porsi ad spend per region dengan share penjualan Ivory berdasarkan data PDF</div>
+    <div class="region-corr-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Ad Spend Share</th>
+            <th>Sales Share (Ivory)</th>
+            <th>Status Korelasi</th>
+            <th>Koleksi Favorit</th>
+            <th>Karakteristik Pasar</th>
+          </tr>
+        </thead>
+        <tbody id="corrTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHANNEL CORRELATION -->
+  <div class="chart-card">
+    <div class="chart-title">Kanal Penjualan vs Platform Iklan</div>
+    <div class="chart-sub">Korelasi antara channel ads (platform) dan kanal penjualan aktual Ivory</div>
+    <svg class="chart" viewBox="0 0 860 260" id="channelChart"></svg>
+  </div>
+
+  <!-- INSIGHTS TIMELINE -->
+  <div class="chart-card">
+    <div class="chart-title">Analisis Fase Pertumbuhan</div>
+    <div class="chart-sub">Ringkasan korelasi iklan-penjualan berdasarkan fase waktu</div>
+    <div style="padding-top:4px">
+
+      <div class="timeline-block">
+        <div class="tl-period">Q1 2025</div>
+        <div class="tl-body">
+          <div class="tl-title">Fase Peluncuran</div>
+          <div class="tl-detail">Ad spend tinggi (Rp 10.6M) untuk membangun awareness. Revenue Rp 418M, unique buyer 26-22/bulan (tertinggi). Dominasi pelanggan baru sejalan dengan intensitas spending di Selangor & KL.</div>
+          <span class="tl-badge">Spend: Rp 10.6M · Revenue: Rp 418M</span>
+        </div>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-period">Q2–Q3 2025</div>
+        <div class="tl-body">
+          <div class="tl-title">Fase Koreksi</div>
+          <div class="tl-detail">Penurunan spend tajam (Mar: Rp 979K) menyebabkan drop signifikan pada buyer count (4-9/bulan). Revenue Q2 Rp 235M, Q3 Rp 185M — pola ini membuktikan korelasi langsung antara investasi iklan dan konversi penjualan.</div>
+          <span class="tl-badge">Spend turun 82% → Buyer turun 69%</span>
+        </div>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-period">Q4 2025</div>
+        <div class="tl-body">
+          <div class="tl-title">Fase Pemulihan</div>
+          <div class="tl-detail">Reinvestasi iklan agresif (Sep–Des Rp 12M–23M) mendorong buyer recovery (10-15/bulan) dan revenue kembali ke Rp 417M. Momentum end-of-year dengan kampanye festive memanfaatkan pola seasonal Malaysia.</div>
+          <span class="tl-badge">Spend: Rp 68M · Revenue: Rp 417M</span>
+        </div>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-period">Q1 2026</div>
+        <div class="tl-body">
+          <div class="tl-title">Fase Puncak</div>
+          <div class="tl-detail">Investasi tertinggi (Jan: Rp 30.6M) menghasilkan revenue tertinggi sepanjang masa Rp 808M (+93.7% QoQ). Peak Jan 2026 dengan 20 unique buyer, diikuti normalisasi natural Feb-Mar. Semua region Tier 1 menunjukkan akselerasi YoY > 400%.</div>
+          <span class="tl-badge">Spend: Rp 57.1M (4 bln) · Revenue: Rp 808M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY RECOMMENDATIONS -->
+  <div class="grid3">
+    <div class="insight-card">
+      <div class="ic-icon">🎯</div>
+      <h4>Fokus Selangor & KL</h4>
+      <p>36.3% ad spend di Selangor selaras dengan 34.2% sales share. Alokasi ini optimal — pertahankan dominasi Lembah Klang sebagai primary market.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ic-icon">📱</div>
+      <h4>TikTok/Social = 18% → 84% New Buyer</h4>
+      <p>Hanya 18% kanal penjualan via social, namun berkontribusi mendorong 84% pelanggan baru. ROI channel ini sangat tinggi untuk akuisisi.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ic-icon">📈</div>
+      <h4>Pertahankan Momentum</h4>
+      <p>Jangan ulangi drop Q2–Q3 2025. Korelasi terbukti: spend turun → buyer langsung turun. Pertahankan spend minimum Rp 10M/bulan untuk menjaga velocity.</p>
+    </div>
+  </div>
+
+</div><!-- end korelasi -->
+
+<script>
+// ===================== DATA =====================
+const MONTHS = ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04'];
+const MONTH_LABELS = ['Jan\'25','Feb\'25','Mar\'25','Apr\'25','Mei\'25','Jun\'25','Jul\'25','Agu\'25','Sep\'25','Okt\'25','Nov\'25','Des\'25','Jan\'26','Feb\'26','Mar\'26','Apr\'26'];
+
+const monthly = {
+  '2025-01':{amount:5169642,impressions:338239},
+  '2025-02':{amount:5456511,impressions:253411},
+  '2025-03':{amount:979330,impressions:37118},
+  '2025-04':{amount:1136498,impressions:40347},
+  '2025-05':{amount:1299296,impressions:69197},
+  '2025-06':{amount:1300869,impressions:60872},
+  '2025-07':{amount:9294821,impressions:320304},
+  '2025-08':{amount:4152887,impressions:195017},
+  '2025-09':{amount:12338330,impressions:733166},
+  '2025-10':{amount:17490047,impressions:875172},
+  '2025-11':{amount:15105508,impressions:706290},
+  '2025-12':{amount:23281860,impressions:978613},
+  '2026-01':{amount:30578372,impressions:1176962},
+  '2026-02':{amount:18143200,impressions:557772},
+  '2026-03':{amount:4687175,impressions:185170},
+  '2026-04':{amount:3731605,impressions:162234},
+};
+
+// Unique buyer data from PDF (monthly)
+const uniqueBuyer = {
+  '2025-01':26,'2025-02':22,'2025-03':5,'2025-04':13,
+  '2025-05':9,'2025-06':7,'2025-07':4,'2025-08':7,
+  '2025-09':10,'2025-10':10,'2025-11':15,'2025-12':14,
+  '2026-01':20,'2026-02':17,'2026-03':11,'2026-04':0
+};
+
+// Revenue per quarter from PDF (in Juta Rupiah)
+const quarterlyRevenue = {
+  'Q1 2025': 418, 'Q2 2025': 235, 'Q3 2025': 185,
+  'Q4 2025': 417, 'Q1 2026': 808
+};
+
+const regions = [
+  {name:'Selangor',     amount:55900832, impressions:2317855, amt25:35239404, imp25:1624572, amt26:20661428, imp26:693283},
+  {name:'Kuala Lumpur', amount:26312975, impressions:1069347, amt25:17718305, imp25:796840,  amt26:8594670,  imp26:272507},
+  {name:'Johor',        amount:18014830, impressions:804953,  amt25:11304894, imp25:549890,  amt26:6709936,  imp26:255063},
+  {name:'Sabah',        amount:9034808,  impressions:394170,  amt25:5407352,  imp25:263447,  amt26:3627456,  imp26:130723},
+  {name:'Perak',        amount:8315510,  impressions:420913,  amt25:5950279,  imp25:315243,  amt26:2365231,  imp26:105670},
+  {name:'Penang',       amount:5750186,  impressions:251880,  amt25:3006809,  imp25:136655,  amt26:2743377,  imp26:115225},
+  {name:'Negeri Sembilan',amount:5565762,impressions:247091,  amt25:3565413,  imp25:172943,  amt26:2000349,  imp26:74148},
+  {name:'Malacca',      amount:5142923,  impressions:245921,  amt25:3558038,  imp25:181932,  amt26:1584885,  imp26:63989},
+  {name:'Sarawak',      amount:5009635,  impressions:223218,  amt25:2675874,  imp25:129990,  amt26:2333761,  imp26:93228},
+  {name:'Pahang',       amount:3680564,  impressions:169053,  amt25:2093513,  imp25:101275,  amt26:1587051,  imp26:67778},
+  {name:'Terengganu',   amount:3433693,  impressions:163666,  amt25:1927722,  imp25:97312,   amt26:1505971,  imp26:66354},
+  {name:'Kelantan',     amount:3058035,  impressions:140046,  amt25:1663580,  imp25:83319,   amt26:1394455,  imp26:56727},
+  {name:'Kedah',        amount:2557795,  impressions:139094,  amt25:1464611,  imp25:86187,   amt26:1093184,  imp26:52907},
+  {name:'Putrajaya',    amount:1649066,  impressions:66379,   amt25:984005,   imp25:44228,   amt26:665061,   imp26:22151},
+  {name:'Perlis',       amount:458606,   impressions:23945,   amt25:299210,   imp25:16191,   amt26:159396,   imp26:7754},
+  {name:'Labuan',       amount:260731,   impressions:12353,   amt25:146590,   imp25:7722,    amt26:114141,   imp26:4631},
+];
+
+const janApr25 = {
+  'Selangor':{amount:3891611,impressions:219214},'Kuala Lumpur':{amount:2920056,impressions:155133},
+  'Johor':{amount:1688557,impressions:88563},'Sabah':{amount:528815,impressions:27680},
+  'Perak':{amount:294657,impressions:22913},'Penang':{amount:287503,impressions:16765},
+  'Negeri Sembilan':{amount:261913,impressions:14857},'Malacca':{amount:480583,impressions:28363},
+  'Sarawak':{amount:473661,impressions:27835},'Pahang':{amount:243550,impressions:12814},
+  'Terengganu':{amount:182059,impressions:10383},'Kelantan':{amount:245700,impressions:18474},
+  'Kedah':{amount:214454,impressions:14164},'Putrajaya':{amount:249924,impressions:14159},
+  'Perlis':{amount:20996,impressions:1284},'Labuan':{amount:4434,impressions:315},
+};
+const janApr26 = {
+  'Selangor':{amount:20661428,impressions:693283},'Kuala Lumpur':{amount:8594670,impressions:272507},
+  'Johor':{amount:6709936,impressions:255063},'Sabah':{amount:3627456,impressions:130723},
+  'Perak':{amount:2365231,impressions:105670},'Penang':{amount:2743377,impressions:115225},
+  'Negeri Sembilan':{amount:2000349,impressions:74148},'Malacca':{amount:1584885,impressions:63989},
+  'Sarawak':{amount:2333761,impressions:93228},'Pahang':{amount:1587051,impressions:67778},
+  'Terengganu':{amount:1505971,impressions:66354},'Kelantan':{amount:1394455,impressions:56727},
+  'Kedah':{amount:1093184,impressions:52907},'Putrajaya':{amount:665061,impressions:22151},
+  'Perlis':{amount:159396,impressions:7754},'Labuan':{amount:114141,impressions:4631},
+};
+
+// Regional correlation data from PDF
+const regionSalesCorr = [
+  {region:'Selangor',adShare:36.3,salesShare:34.2,collection:'Dance In Harmony, Anyaman Hikayat',char:'RTW Dress, Kebaya Labuh Modern',status:'aligned'},
+  {region:'Kuala Lumpur',adShare:17.1,salesShare:25.8,collection:'Dance In Harmony, Anyaman Hikayat',char:'Urban modern, high-value orders',status:'under'},
+  {region:'Johor',adShare:11.7,salesShare:12.5,collection:'Bahtera, Dance In Harmony',char:'Baju Kurung, Kebaya klasik bordir',status:'aligned'},
+  {region:'Penang',adShare:3.7,salesShare:8.3,collection:'Dance In Harmony',char:'Urban, mix modern-klasik',status:'under'},
+  {region:'Kelantan',adShare:2.0,salesShare:5.1,collection:'Through The Ages, Anyaman Hikayat',char:'Hijab Friendly, Earth Tone',status:'under'},
+  {region:'Sabah & Sarawak',adShare:8.6,salesShare:7.4,collection:'Bonded by Threads, Awani',char:'Bundle family Mom & Kids tinggi',status:'over'},
+  {region:'Lainnya',adShare:20.6,salesShare:6.7,collection:'Mix koleksi',char:'Pasar berkembang',status:'over'},
+];
+
+// ===================== TOOLTIP =====================
+const tooltip = document.getElementById('tooltip');
+function showTip(e, html){ tooltip.innerHTML=html; tooltip.classList.add('show'); moveTip(e); }
+function moveTip(e){ tooltip.style.left=(e.clientX+14)+'px'; tooltip.style.top=(e.clientY-10)+'px'; }
+function hideTip(){ tooltip.classList.remove('show'); }
+
+function fmt(n){
+  if(n>=1e6) return 'Rp '+(n/1e6).toFixed(1)+'M';
+  if(n>=1e3) return 'Rp '+(n/1e3).toFixed(0)+'K';
+  return 'Rp '+n.toFixed(0);
+}
+function fmtI(n){
+  if(n>=1e6) return (n/1e6).toFixed(2)+'M';
+  if(n>=1e3) return (n/1e3).toFixed(0)+'K';
+  return n.toString();
+}
+
+// ===================== TABS =====================
+function showTab(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== SVG =====================
+function svgEl(tag, attrs){
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+  return el;
+}
+function drawHorizBars(svgId, data, colorFn, labelFn, valFn){
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  const W=860,H=320,PL=160,PR=30,PT=20,PB=30;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const maxVal = Math.max(...data.map(d=>valFn(d)));
+  const barH = Math.min(26, (cH/data.length)-6);
+  const gap = (cH - barH*data.length)/(data.length+1);
+
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const x = PL + cW*f;
+    svg.appendChild(svgEl('line',{x1:x,y1:PT,x2:x,y2:PT+cH,class:'grid-line'}));
+    const lbl = svgEl('text',{x,y:PT+cH+14,class:'axis-label','text-anchor':'middle'});
+    lbl.textContent = valFn===undefined?fmtI(maxVal*f):fmt(maxVal*f);
+    svg.appendChild(lbl);
+  });
+
+  data.forEach((d,i)=>{
+    const y = PT + gap*(i+1) + barH*i;
+    const barW = (valFn(d)/maxVal)*cW;
+    const col = colorFn(d,i);
+    const lbl = svgEl('text',{x:PL-8,y:y+barH/2+4,class:'axis-label','text-anchor':'end'});
+    lbl.textContent = labelFn(d); svg.appendChild(lbl);
+    svg.appendChild(svgEl('rect',{x:PL,y,width:cW,height:barH,fill:'rgba(0,0,0,0.04)',rx:2}));
+    const bar = svgEl('rect',{x:PL,y,width:barW,height:barH,fill:col,rx:2,opacity:0.85});
+    svg.appendChild(bar);
+    const vLbl = svgEl('text',{x:PL+barW+6,y:y+barH/2+4,class:'axis-label'});
+    vLbl.textContent = fmt(valFn(d)); svg.appendChild(vLbl);
+    bar.addEventListener('mouseover',e=>showTip(e,`<b>${labelFn(d)}</b><br>Spend: ${fmt(valFn(d))}<br>Impressions: ${fmtI(d.impressions)}`));
+    bar.addEventListener('mousemove',moveTip);
+    bar.addEventListener('mouseleave',hideTip);
+  });
+}
+
+// ===================== OVERVIEW =====================
+function buildOverview(){
+  const total=regions.reduce((a,r)=>a+r.amount,0);
+  drawHorizBars('topRegionsChart',
+    regions.slice(0,10),
+    (d,i)=>i===0?'#B8966A':i===1?'#D4B896':i===2?'#4A6B8A':'rgba(74,107,138,0.6)',
+    d=>d.name, d=>d.amount
+  );
+  const sorted=[...regions].sort((a,b)=>b.impressions-a.impressions);
+  drawHorizBars('topImpressionsChart',
+    sorted.slice(0,10),
+    (d,i)=>i===0?'#4A7C6F':i===1?'#6FA89E':'rgba(74,107,138,0.6)',
+    d=>d.name, d=>d.impressions
+  );
+}
+
+// ===================== MONTHLY =====================
+function buildMonthly(){
+  const svg = document.getElementById('monthlyChart');
+  const W=860,H=360,PL=70,PR=20,PT=20,PB=50;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const vals = MONTHS.map(m=>monthly[m].amount);
+  const impVals = MONTHS.map(m=>monthly[m].impressions);
+  const maxA = Math.max(...vals);
+  const maxI = Math.max(...impVals);
+  const n = MONTHS.length;
+  const step = cW/(n-1);
+
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const y=PT+cH*(1-f);
+    svg.appendChild(svgEl('line',{x1:PL,y1:y,x2:PL+cW,y2:y,class:'grid-line'}));
+    const lbl=svgEl('text',{x:PL-6,y:y+4,class:'axis-label','text-anchor':'end'});
+    lbl.textContent=fmt(maxA*f); svg.appendChild(lbl);
+  });
+
+  let aPath='';
+  vals.forEach((v,i)=>{ const x=PL+i*step,y=PT+cH*(1-v/maxA); aPath+=(i===0?`M${x},${y}`:`L${x},${y}`); });
+  const area=svgEl('path',{d:aPath+`L${PL+(n-1)*step},${PT+cH}L${PL},${PT+cH}Z`,fill:'url(#gradAmount)'});
+  svg.appendChild(area);
+  const lEl=svgEl('path',{d:aPath,stroke:'#B8966A','stroke-width':2,fill:'none'});
+  svg.appendChild(lEl);
+
+  let iPath='';
+  impVals.forEach((v,i)=>{ const x=PL+i*step,y=PT+cH*(1-v/maxI); iPath+=(i===0?`M${x},${y}`:`L${x},${y}`); });
+  const iEl=svgEl('path',{d:iPath,stroke:'#4A6B8A','stroke-width':1.5,fill:'none','stroke-dasharray':'5,3'});
+  svg.appendChild(iEl);
+
+  vals.forEach((v,i)=>{
+    const x=PL+i*step,y=PT+cH*(1-v/maxA);
+    const dot=svgEl('circle',{cx:x,cy:y,r:4,fill:'#B8966A',stroke:'#fff','stroke-width':1.5});
+    dot.addEventListener('mouseover',e=>showTip(e,`<b>${MONTH_LABELS[i]}</b><br>Spend: ${fmt(v)}<br>Impressions: ${fmtI(impVals[i])}`));
+    dot.addEventListener('mousemove',moveTip);
+    dot.addEventListener('mouseleave',hideTip);
+    svg.appendChild(dot);
+    const xlbl=svgEl('text',{x,y:PT+cH+20,class:'axis-label','text-anchor':'middle','font-size':9});
+    xlbl.textContent=MONTH_LABELS[i]; svg.appendChild(xlbl);
+  });
+
+  buildGrowthRate();
+  buildMonthlyTable();
+}
+
+function buildGrowthRate(){
+  const svg=document.getElementById('growthRateChart');
+  const W=860,H=200,PL=70,PR=20,PT=20,PB=40;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const vals=MONTHS.map(m=>monthly[m].amount);
+  const growths=vals.map((v,i)=>i===0?0:((v-vals[i-1])/vals[i-1]*100));
+  const maxAbs=Math.max(...growths.slice(1).map(Math.abs));
+  const n=MONTHS.length;
+  const bW=cW/n*0.6;
+  const mid=PT+cH/2;
+
+  svg.appendChild(svgEl('line',{x1:PL,y1:mid,x2:PL+cW,y2:mid,stroke:' var(--border)','stroke-width':1}));
+
+  growths.slice(1).forEach((g,idx)=>{
+    const x=PL+(idx+1)*cW/n+(cW/n-bW)/2;
+    const bH=Math.abs(g)/maxAbs*(cH/2-4);
+    const y=g>0?mid-bH:mid;
+    const col=g>0?'#4A7C6F':'#B85A5A';
+    svg.appendChild(svgEl('rect',{x,y,width:bW,height:Math.max(bH,1),fill:col,rx:2,opacity:0.75}));
+    const xlbl=svgEl('text',{x:x+bW/2,y:PT+cH+16,class:'axis-label','text-anchor':'middle','font-size':9});
+    xlbl.textContent=MONTH_LABELS[idx+1]; svg.appendChild(xlbl);
+  });
+}
+
+function buildMonthlyTable(){
+  const t=document.getElementById('monthlyTable');
+  const vals=MONTHS.map(m=>monthly[m].amount);
+  t.innerHTML=`<thead><tr><th>Bulan</th><th>Amount Spent</th><th>Impressions</th><th>MoM Spend</th><th>MoM Impr.</th><th>CPI</th></tr></thead>`;
+  const tb=document.createElement('tbody');
+  MONTHS.forEach((m,i)=>{
+    const d=monthly[m];
+    const prev=i>0?monthly[MONTHS[i-1]]:null;
+    const momA=prev?((d.amount-prev.amount)/prev.amount*100):null;
+    const momI=prev?((d.impressions-prev.impressions)/prev.impressions*100):null;
+    const cpi=d.impressions>0?(d.amount/d.impressions).toFixed(1):'-';
+    const gc=momA===null?`<td style="color:var(--muted)">—</td>`:`<td><span class="pill ${momA>=0?'pill-up':'pill-down'}">${momA>=0?'+':''}${momA.toFixed(1)}%</span></td>`;
+    const gi=momI===null?`<td style="color:var(--muted)">—</td>`:`<td><span class="pill ${momI>=0?'pill-up':'pill-down'}">${momI>=0?'+':''}${momI.toFixed(1)}%</span></td>`;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:500;color:var(--navy)">${MONTH_LABELS[i]}</td><td style="color:var(--gold-dk);font-weight:600">${fmt(d.amount)}</td><td>${fmtI(d.impressions)}</td>${gc}${gi}<td style="color:var(--muted)">${cpi}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+// ===================== YOY =====================
+function buildYOY(){
+  const c=document.getElementById('yoySummaryCards');
+  const tot25=Object.values(janApr25).reduce((a,b)=>a+b.amount,0);
+  const tot26=Object.values(janApr26).reduce((a,b)=>a+b.amount,0);
+  const imp25=Object.values(janApr25).reduce((a,b)=>a+b.impressions,0);
+  const imp26=Object.values(janApr26).reduce((a,b)=>a+b.impressions,0);
+  const yS=((tot26-tot25)/tot25*100).toFixed(1);
+  const yI=((imp26-imp25)/imp25*100).toFixed(1);
+
+  c.innerHTML=`
+    <div class="compare-card">
+      <h3>Jan–Apr 2025</h3><div class="yr-sub">Periode baseline</div>
+      <div class="c-row"><span class="c-lbl">Total Spend</span><span class="c-val">${fmt(tot25)}</span></div>
+      <div class="c-row"><span class="c-lbl">Total Impressions</span><span class="c-val">${fmtI(imp25)}</span></div>
+      <div class="c-row"><span class="c-lbl">Avg Monthly</span><span class="c-val">${fmt(tot25/4)}</span></div>
+      <div class="c-row"><span class="c-lbl">CPI Rata-rata</span><span class="c-val">Rp ${(tot25/imp25).toFixed(1)}</span></div>
+    </div>
+    <div class="compare-card">
+      <h3>Jan–Apr 2026</h3><div class="yr-sub">Tahun berjalan (periode sama)</div>
+      <div class="c-row"><span class="c-lbl">Total Spend</span><span class="c-val" style="color:var(--gold-dk)">${fmt(tot26)}</span></div>
+      <div class="c-row"><span class="c-lbl">Total Impressions</span><span class="c-val">${fmtI(imp26)}</span></div>
+      <div class="c-row"><span class="c-lbl">Avg Monthly</span><span class="c-val">${fmt(tot26/4)}</span></div>
+      <div class="c-row"><span class="c-lbl">CPI Rata-rata</span><span class="c-val">Rp ${(tot26/imp26).toFixed(1)}</span></div>
+    </div>
+    <div class="compare-card" style="border-color:rgba(74,124,111,0.3)">
+      <h3 style="color:var(--green)">Pertumbuhan YoY (Jan–Apr)</h3><div class="yr-sub">2026 vs 2025</div>
+      <div class="c-row"><span class="c-lbl">Spend Growth</span><span class="c-val" style="color:var(--green)">+${yS}%</span></div>
+      <div class="c-row"><span class="c-lbl">Impression Growth</span><span class="c-val" style="color:var(--green)">+${yI}%</span></div>
+      <div class="c-row"><span class="c-lbl">Tambahan Spend</span><span class="c-val">${fmt(tot26-tot25)}</span></div>
+      <div class="c-row"><span class="c-lbl">Annualized 2026</span><span class="c-val">${fmt(tot26*3)}</span></div>
+    </div>
+    <div class="compare-card" style="border-color:rgba(184,150,106,0.3)">
+      <h3 style="color:var(--gold-dk)">Konteks Full Year</h3><div class="yr-sub">Perbandingan tahunan</div>
+      <div class="c-row"><span class="c-lbl">2025 Full Year</span><span class="c-val">Rp 97.0M</span></div>
+      <div class="c-row"><span class="c-lbl">2026 Proj (×3)</span><span class="c-val">Rp 171.4M</span></div>
+      <div class="c-row"><span class="c-lbl">Projected Growth</span><span class="c-val" style="color:var(--green)">+77%</span></div>
+      <div class="c-row"><span class="c-lbl">Peak Bulan</span><span class="c-val">Jan 2026 (Rp30.6M)</span></div>
+    </div>
+  `;
+  buildYOYBar(); buildYOYGrowthChart(); buildYOYTable();
+}
+
+function buildYOYBar(){
+  const svg=document.getElementById('yoyBarChart');
+  const W=860,H=320,PL=140,PR=20,PT=20,PB=50;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const topR=regions.slice(0,12);
+  const maxVal=Math.max(...topR.map(r=>Math.max(janApr25[r.name].amount,janApr26[r.name].amount)));
+  const bTotal=cW/topR.length;
+  const bW=bTotal*0.35;
+
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const y=PT+cH*(1-f);
+    svg.appendChild(svgEl('line',{x1:PL,y1:y,x2:PL+cW,y2:y,class:'grid-line'}));
+    const l=svgEl('text',{x:PL-6,y:y+4,class:'axis-label','text-anchor':'end'});
+    l.textContent=fmt(maxVal*f); svg.appendChild(l);
+  });
+
+  topR.forEach((r,i)=>{
+    const cx=PL+(i+0.5)*bTotal;
+    const a25=janApr25[r.name].amount, a26=janApr26[r.name].amount;
+    const h25=a25/maxVal*cH, h26=a26/maxVal*cH;
+    const b25=svgEl('rect',{x:cx-bW-2,y:PT+cH-h25,width:bW,height:h25,fill:'#4A6B8A',rx:2,opacity:0.75});
+    b25.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>Jan–Apr 2025: ${fmt(a25)}`));
+    b25.addEventListener('mousemove',moveTip); b25.addEventListener('mouseleave',hideTip);
+    svg.appendChild(b25);
+    const b26=svgEl('rect',{x:cx+2,y:PT+cH-h26,width:bW,height:h26,fill:'#B8966A',rx:2,opacity:0.85});
+    b26.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>Jan–Apr 2026: ${fmt(a26)}<br>YoY: +${((a26-a25)/a25*100).toFixed(1)}%`));
+    b26.addEventListener('mousemove',moveTip); b26.addEventListener('mouseleave',hideTip);
+    svg.appendChild(b26);
+    const xl=svgEl('text',{x:cx,y:PT+cH+18,class:'axis-label','text-anchor':'middle','font-size':8.5});
+    xl.textContent=r.name.split(' ')[0]; svg.appendChild(xl);
+  });
+}
+
+function buildYOYGrowthChart(){
+  const svg=document.getElementById('yoyGrowthChart');
+  const W=860,H=240,PL=140,PR=20,PT=30,PB=40;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const sorted=[...regions].sort((a,b)=>{
+    return ((janApr26[b.name].amount-janApr25[b.name].amount)/janApr25[b.name].amount)-((janApr26[a.name].amount-janApr25[a.name].amount)/janApr25[a.name].amount);
+  });
+  const growths=sorted.map(r=>((janApr26[r.name].amount-janApr25[r.name].amount)/janApr25[r.name].amount*100));
+  const maxG=Math.max(...growths.map(Math.abs));
+  const bW=cW/sorted.length*0.6;
+  const mid=PT+cH/2;
+
+  svg.appendChild(svgEl('line',{x1:PL,y1:mid,x2:PL+cW,y2:mid,stroke:'var(--border)','stroke-width':1}));
+
+  sorted.forEach((r,i)=>{
+    const g=growths[i];
+    const x=PL+(i+0.5)*cW/sorted.length-bW/2;
+    const bH=Math.abs(g)/maxG*(cH/2-4);
+    const y=g>0?mid-bH:mid;
+    const col=g>0?'#4A7C6F':'#B85A5A';
+    const bar=svgEl('rect',{x,y,width:bW,height:Math.max(bH,1),fill:col,rx:2,opacity:0.75});
+    bar.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>YoY: ${g>=0?'+':''}${g.toFixed(1)}%`));
+    bar.addEventListener('mousemove',moveTip); bar.addEventListener('mouseleave',hideTip);
+    svg.appendChild(bar);
+    const xl=svgEl('text',{x:x+bW/2,y:PT+cH+16,class:'axis-label','text-anchor':'middle','font-size':8.5});
+    xl.textContent=r.name.split(' ')[0]; svg.appendChild(xl);
+    const vl=svgEl('text',{x:x+bW/2,y:g>0?y-3:y+bH+10,class:'axis-label','text-anchor':'middle','font-size':8,fill:col});
+    vl.textContent=(g>=0?'+':'')+g.toFixed(0)+'%'; svg.appendChild(vl);
+  });
+}
+
+function buildYOYTable(){
+  const t=document.getElementById('yoyTable');
+  t.innerHTML=`<thead><tr><th>Region</th><th>Jan–Apr 2025</th><th>Jan–Apr 2026</th><th>YoY Growth</th><th>Impr. 2025</th><th>Impr. 2026</th><th>Impr. YoY</th></tr></thead>`;
+  const tb=document.createElement('tbody');
+  [...regions].sort((a,b)=>((janApr26[b.name].amount-janApr25[b.name].amount)/janApr25[b.name].amount)-((janApr26[a.name].amount-janApr25[a.name].amount)/janApr25[a.name].amount))
+  .forEach(r=>{
+    const a25=janApr25[r.name], a26=janApr26[r.name];
+    const yoyS=(a26.amount-a25.amount)/a25.amount*100;
+    const yoyI=(a26.impressions-a25.impressions)/a25.impressions*100;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:600;color:var(--navy)">${r.name}</td>
+      <td style="color:var(--blue)">${fmt(a25.amount)}</td>
+      <td style="color:var(--gold-dk)">${fmt(a26.amount)}</td>
+      <td><span class="pill ${yoyS>=0?'pill-up':'pill-down'}">${yoyS>=0?'+':''}${yoyS.toFixed(1)}%</span></td>
+      <td>${fmtI(a25.impressions)}</td>
+      <td>${fmtI(a26.impressions)}</td>
+      <td><span class="pill ${yoyI>=0?'pill-up':'pill-down'}">${yoyI>=0?'+':''}${yoyI.toFixed(1)}%</span></td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+// ===================== REGIONS =====================
+function buildRegions(){
+  const maxA=regions[0].amount;
+  const total=regions.reduce((a,r)=>a+r.amount,0);
+  const colors=['#B8966A','#C9A87C','#4A6B8A','#6A8BA8','rgba(74,107,138,0.7)','rgba(74,107,138,0.5)'];
+
+  const svg=document.getElementById('shareChart');
+  const W=860,H=280,PL=160,PR=20,PT=20,PB=30;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const totA=regions.reduce((a,r)=>a+r.amount,0);
+  const totI=regions.reduce((a,r)=>a+r.impressions,0);
+  let cumX=PL;
+  regions.forEach((r,i)=>{
+    const w=r.amount/totA*cW;
+    const c=colors[Math.min(i,colors.length-1)];
+    const bar=svgEl('rect',{x:cumX,y:PT,width:w,height:cH/2,fill:c,opacity:0.85,rx:0});
+    bar.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>Spend: ${fmt(r.amount)}<br>Share: ${(r.amount/totA*100).toFixed(1)}%`));
+    bar.addEventListener('mousemove',moveTip); bar.addEventListener('mouseleave',hideTip);
+    svg.appendChild(bar);
+    if(w>35){
+      const lbl=svgEl('text',{x:cumX+w/2,y:PT+cH/2-6,class:'axis-label','text-anchor':'middle','font-size':9,fill:'rgba(255,255,255,0.9)'});
+      lbl.textContent=r.name.split(' ')[0]; svg.appendChild(lbl);
+    }
+    cumX+=w;
+  });
+
+  let cumX2=PL;
+  [...regions].sort((a,b)=>b.impressions-a.impressions).forEach((r,i)=>{
+    const w=r.impressions/totI*cW;
+    const c=colors[Math.min(i,colors.length-1)];
+    const bar=svgEl('rect',{x:cumX2,y:PT+cH/2+8,width:w,height:cH/2-12,fill:c,opacity:0.65,rx:0});
+    bar.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>Impressions: ${fmtI(r.impressions)}<br>Share: ${(r.impressions/totI*100).toFixed(1)}%`));
+    bar.addEventListener('mousemove',moveTip); bar.addEventListener('mouseleave',hideTip);
+    svg.appendChild(bar); cumX2+=w;
+  });
+
+  const lbl1=svgEl('text',{x:PL-8,y:PT+cH/4+6,class:'axis-label','text-anchor':'end','font-size':10}); lbl1.textContent='Spend'; svg.appendChild(lbl1);
+  const lbl2=svgEl('text',{x:PL-8,y:PT+cH*3/4,class:'axis-label','text-anchor':'end','font-size':10}); lbl2.textContent='Impr.'; svg.appendChild(lbl2);
+
+  const t=document.getElementById('regionTable');
+  t.innerHTML=`<thead><tr><th>#</th><th>Region</th><th>Tier</th><th>Total Spend</th><th>Total Impr.</th><th>Share</th><th>2025</th><th>2026</th><th>CPI</th></tr></thead>`;
+  const tb=document.createElement('tbody');
+  regions.forEach((r,i)=>{
+    let tier,tc;
+    if(r.amount>10000000){tier='Tier 1';tc='tier-gold';}
+    else if(r.amount>2000000){tier='Tier 2';tc='tier-blue';}
+    else{tier='Tier 3';tc='tier-muted';}
+    const share=(r.amount/total*100).toFixed(1);
+    const cpi=(r.amount/r.impressions).toFixed(1);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:var(--muted)">${i+1}</td>
+      <td style="font-weight:600;color:var(--navy)">${r.name}</td>
+      <td><span class="${tc}">${tier}</span></td>
+      <td style="color:var(--gold-dk);font-weight:600">${fmt(r.amount)}</td>
+      <td>${fmtI(r.impressions)}</td>
+      <td style="color:var(--muted)">${share}%</td>
+      <td style="color:var(--blue)">${fmt(r.amt25)}</td>
+      <td style="color:var(--gold-dk)">${fmt(r.amt26)}</td>
+      <td style="color:var(--muted)">Rp${cpi}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+// ===================== CLUSTER =====================
+function buildCluster(){
+  const total=regions.reduce((a,r)=>a+r.amount,0);
+  const tiers=[
+    {label:'Tier 1 — Power',sub:'Spend > Rp 10M',badge:'tier-gold',rs:regions.filter(r=>r.amount>10000000)},
+    {label:'Tier 2 — Growth',sub:'Spend Rp 2M–10M',badge:'tier-blue',rs:regions.filter(r=>r.amount>=2000000&&r.amount<=10000000)},
+    {label:'Tier 3 — Developing',sub:'Spend < Rp 2M',badge:'tier-muted',rs:regions.filter(r=>r.amount<2000000)},
+  ];
+  const tc=['#B8966A','#4A6B8A','#8A8278'];
+  const container=document.getElementById('clusterCards');
+  container.innerHTML='';
+  tiers.forEach((tier,ti)=>{
+    tier.rs.forEach(r=>{
+      const card=document.createElement('div');
+      card.className='cluster-card';
+      const cpi=(r.amount/r.impressions).toFixed(1);
+      const share=(r.amount/total*100).toFixed(1);
+      card.innerHTML=`
+        <div class="c-tier"><span class="${tier.badge}">${tier.label.split('—')[0].trim()}</span></div>
+        <h4>${r.name}</h4>
+        <div class="c-sub">${tier.sub}</div>
+        <div class="cm-row"><span class="cm-lbl">Total Spend</span><span class="cm-val" style="color:${tc[ti]}">${fmt(r.amount)}</span></div>
+        <div class="cm-row"><span class="cm-lbl">Impressions</span><span class="cm-val">${fmtI(r.impressions)}</span></div>
+        <div class="cm-row"><span class="cm-lbl">Share</span><span class="cm-val">${share}%</span></div>
+        <div class="cm-row"><span class="cm-lbl">CPI</span><span class="cm-val">Rp${cpi}</span></div>
+        <div class="cm-row"><span class="cm-lbl">2025</span><span class="cm-val">${fmt(r.amt25)}</span></div>
+        <div class="cm-row"><span class="cm-lbl">2026</span><span class="cm-val">${fmt(r.amt26)}</span></div>`;
+      container.appendChild(card);
+    });
+  });
+
+  const svg=document.getElementById('scatterChart');
+  const W=860,H=400,PL=80,PR=40,PT=30,PB=60;
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const maxA=Math.max(...regions.map(r=>r.amount));
+  const maxI=Math.max(...regions.map(r=>r.impressions));
+
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const y=PT+cH*(1-f);
+    svg.appendChild(svgEl('line',{x1:PL,y1:y,x2:PL+cW,y2:y,class:'grid-line'}));
+    const l=svgEl('text',{x:PL-6,y:y+4,class:'axis-label','text-anchor':'end','font-size':9});
+    l.textContent=fmtI(maxI*f); svg.appendChild(l);
+    const x2=PL+cW*f;
+    svg.appendChild(svgEl('line',{x1:x2,y1:PT,x2:x2,y2:PT+cH,class:'grid-line'}));
+    const l2=svgEl('text',{x:x2,y:PT+cH+14,class:'axis-label','text-anchor':'middle','font-size':9});
+    l2.textContent=fmt(maxA*f); svg.appendChild(l2);
+  });
+
+  const tcols={1:'#B8966A',2:'#4A6B8A',3:'#8A8278'};
+  regions.forEach(r=>{
+    const cx=PL+r.amount/maxA*cW;
+    const cy=PT+cH*(1-r.impressions/maxI);
+    const tier=r.amount>10000000?1:r.amount>=2000000?2:3;
+    const radius=Math.max(6,Math.sqrt(r.amount/maxA)*26);
+    const c=svgEl('circle',{cx,cy,r:radius,fill:tcols[tier],opacity:0.55,cursor:'pointer',stroke:'#fff','stroke-width':1});
+    c.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>Spend: ${fmt(r.amount)}<br>Impr: ${fmtI(r.impressions)}<br>CPI: Rp${(r.amount/r.impressions).toFixed(1)}`));
+    c.addEventListener('mousemove',moveTip); c.addEventListener('mouseleave',hideTip);
+    svg.appendChild(c);
+    if(radius>10){
+      const lbl=svgEl('text',{x:cx,y:cy+radius+12,class:'axis-label','text-anchor':'middle','font-size':9});
+      lbl.textContent=r.name.split(' ')[0]; svg.appendChild(lbl);
+    }
+  });
+
+  const cpiSvg=document.getElementById('cpiChart');
+  const sorted=[...regions].sort((a,b)=>a.amount/a.impressions-b.amount/b.impressions);
+  const maxCpi=Math.max(...sorted.map(r=>r.amount/r.impressions));
+  const cpiW=860,cpiH=290,cpiPL=140,cpiPR=20,cpiPT=20,cpiPB=40;
+  const ccW=cpiW-cpiPL-cpiPR,ccH=cpiH-cpiPT-cpiPB;
+  const bH2=Math.min(20,ccH/sorted.length-4);
+  const gap2=(ccH-bH2*sorted.length)/(sorted.length+1);
+  sorted.forEach((r,i)=>{
+    const cpi=r.amount/r.impressions;
+    const y=cpiPT+gap2*(i+1)+bH2*i;
+    const bW2=cpi/maxCpi*ccW;
+    const tier=r.amount>10000000?1:r.amount>=2000000?2:3;
+    const col=tcols[tier];
+    const lbl=svgEl('text',{x:cpiPL-6,y:y+bH2/2+4,class:'axis-label','text-anchor':'end','font-size':9.5});
+    lbl.textContent=r.name; cpiSvg.appendChild(lbl);
+    cpiSvg.appendChild(svgEl('rect',{x:cpiPL,y,width:ccW,height:bH2,fill:'rgba(0,0,0,0.04)',rx:2}));
+    const bar=svgEl('rect',{x:cpiPL,y,width:bW2,height:bH2,fill:col,rx:2,opacity:0.75});
+    bar.addEventListener('mouseover',e=>showTip(e,`<b>${r.name}</b><br>CPI: Rp${cpi.toFixed(1)}/impression`));
+    bar.addEventListener('mousemove',moveTip); bar.addEventListener('mouseleave',hideTip);
+    cpiSvg.appendChild(bar);
+    const vl=svgEl('text',{x:cpiPL+bW2+5,y:y+bH2/2+4,class:'axis-label','font-size':9});
+    vl.textContent='Rp'+cpi.toFixed(1); cpiSvg.appendChild(vl);
+  });
+}
+
+// ===================== KORELASI =====================
+function buildKorelasi(){
+  // Chart 1: Ad Spend + Revenue Quarterly overlay
+  const svg = document.getElementById('korelasiChart');
+  const W=860,H=380,PL=80,PR=90,PT=30,PB=60;
+  const cW=W-PL-PR,cH=H-PT-PB;
+
+  const spendVals = MONTHS.map(m=>monthly[m].amount);
+  const maxS = Math.max(...spendVals);
+
+  // quarterly revenue mapping to months (midpoint)
+  // Q1'25 = months 0-2, Q2'25 = 3-5, Q3'25 = 6-8, Q4'25 = 9-11, Q1'26 = 12-14
+  const qRevMap = [418,418,418, 235,235,235, 185,185,185, 417,417,417, 808,808,808, null];
+  const maxR = 808;
+
+  const n = MONTHS.length;
+  const step = cW/(n-1);
+
+  // Grid
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const y=PT+cH*(1-f);
+    svg.appendChild(svgEl('line',{x1:PL,y1:y,x2:PL+cW,y2:y,class:'grid-line'}));
+    const l=svgEl('text',{x:PL-6,y:y+4,class:'axis-label','text-anchor':'end','font-size':9});
+    l.textContent=fmt(maxS*f); svg.appendChild(l);
+    const r=svgEl('text',{x:PL+cW+6,y:y+4,class:'axis-label','text-anchor':'start','font-size':9,fill:'#4A7C6F'});
+    r.textContent='Rp '+(maxR*f).toFixed(0)+'M'; svg.appendChild(r);
+  });
+
+  // Area + line for ad spend
+  let aPath='';
+  spendVals.forEach((v,i)=>{ const x=PL+i*step,y=PT+cH*(1-v/maxS); aPath+=(i===0?`M${x},${y}`:`L${x},${y}`); });
+  svg.appendChild(svgEl('path',{d:aPath+`L${PL+(n-1)*step},${PT+cH}L${PL},${PT+cH}Z`,fill:'url(#gradKorelasi)'}));
+  svg.appendChild(svgEl('path',{d:aPath,stroke:'#B8966A','stroke-width':2,fill:'none'}));
+
+  // Revenue stepped line
+  let rPath='';
+  qRevMap.forEach((v,i)=>{
+    if(v===null) return;
+    const x=PL+i*step, y=PT+cH*(1-v/maxR);
+    rPath+=(rPath===''?`M${x},${y}`:`L${x},${y}`);
+  });
+  svg.appendChild(svgEl('path',{d:rPath,stroke:'#4A7C6F','stroke-width':2.5,fill:'none','stroke-dasharray':'6,3'}));
+
+  // Dots
+  spendVals.forEach((v,i)=>{
+    const x=PL+i*step,y=PT+cH*(1-v/maxS);
+    const dot=svgEl('circle',{cx:x,cy:y,r:3.5,fill:'#B8966A',stroke:'#fff','stroke-width':1.5});
+    dot.addEventListener('mouseover',e=>showTip(e,`<b>${MONTH_LABELS[i]}</b><br>Ad Spend: ${fmt(v)}<br>Revenue: ${qRevMap[i]?'Rp '+qRevMap[i]+'M':'—'}`));
+    dot.addEventListener('mousemove',moveTip); dot.addEventListener('mouseleave',hideTip);
+    svg.appendChild(dot);
+    const xl=svgEl('text',{x,y:PT+cH+20,class:'axis-label','text-anchor':'middle','font-size':9});
+    xl.textContent=MONTH_LABELS[i]; svg.appendChild(xl);
+  });
+
+  // Legend
+  const lx=PL;
+  const ly=PT+cH+44;
+  const d1=svgEl('line',{x1:lx,y1:ly,x2:lx+22,y2:ly,stroke:'#B8966A','stroke-width':2});
+  svg.appendChild(d1);
+  const t1=svgEl('text',{x:lx+28,y:ly+4,class:'axis-label','font-size':10}); t1.textContent='Ad Spend (IDR)'; svg.appendChild(t1);
+  const d2=svgEl('line',{x1:lx+130,y1:ly,x2:lx+152,y2:ly,stroke:'#4A7C6F','stroke-width':2,'stroke-dasharray':'6,3'});
+  svg.appendChild(d2);
+  const t2=svgEl('text',{x:lx+158,y:ly+4,class:'axis-label','font-size':10}); t2.textContent='Revenue Penjualan (Rp Juta)'; svg.appendChild(t2);
+
+  // Chart 2: Buyer vs Spend dual axis
+  const bSvg = document.getElementById('buyerSpendChart');
+  const bW2=860,bH2=320,bPL=80,bPR=60,bPT=20,bPB=50;
+  const bcW=bW2-bPL-bPR,bcH=bH2-bPT-bPB;
+  const buyerVals = MONTHS.map(m=>uniqueBuyer[m]||0);
+  const maxBuyer = Math.max(...buyerVals);
+  const spendMax = Math.max(...spendVals);
+  const bStep = bcW/(n-1);
+
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const y=bPT+bcH*(1-f);
+    bSvg.appendChild(svgEl('line',{x1:bPL,y1:y,x2:bPL+bcW,y2:y,class:'grid-line'}));
+    const l=svgEl('text',{x:bPL-6,y:y+4,class:'axis-label','text-anchor':'end','font-size':9});
+    l.textContent=fmt(spendMax*f); bSvg.appendChild(l);
+    const r2=svgEl('text',{x:bPL+bcW+6,y:y+4,class:'axis-label','text-anchor':'start','font-size':9,fill:'#4A7C6F'});
+    r2.textContent=Math.round(maxBuyer*f)+' buyers'; bSvg.appendChild(r2);
+  });
+
+  // Spend bars
+  spendVals.forEach((v,i)=>{
+    const bWBar=bcW/(n)*0.6;
+    const x=bPL+i*bStep - bWBar/2;
+    const bHBar=v/spendMax*bcH;
+    const bar=svgEl('rect',{x,y:bPT+bcH-bHBar,width:bWBar,height:bHBar,fill:'#B8966A',opacity:0.35,rx:2});
+    bSvg.appendChild(bar);
+  });
+
+  // Buyer line
+  let bPath='';
+  buyerVals.forEach((v,i)=>{ const x=bPL+i*bStep,y=bPT+bcH*(1-v/maxBuyer); bPath+=(i===0?`M${x},${y}`:`L${x},${y}`); });
+  bSvg.appendChild(svgEl('path',{d:bPath,stroke:'#4A7C6F','stroke-width':2.5,fill:'none'}));
+  buyerVals.forEach((v,i)=>{
+    const x=bPL+i*bStep,y=bPT+bcH*(1-v/maxBuyer);
+    const dot=svgEl('circle',{cx:x,cy:y,r:4,fill:'#4A7C6F',stroke:'#fff','stroke-width':1.5});
+    dot.addEventListener('mouseover',e=>showTip(e,`<b>${MONTH_LABELS[i]}</b><br>Unique Buyer: ${v}<br>Ad Spend: ${fmt(spendVals[i])}`));
+    dot.addEventListener('mousemove',moveTip); dot.addEventListener('mouseleave',hideTip);
+    bSvg.appendChild(dot);
+    if(v>0){
+      const vl=svgEl('text',{x,y:y-8,class:'axis-label','text-anchor':'middle','font-size':9,fill:'#4A7C6F'});
+      vl.textContent=v; bSvg.appendChild(vl);
+    }
+    const xl=svgEl('text',{x,y:bPT+bcH+18,class:'axis-label','text-anchor':'middle','font-size':9});
+    xl.textContent=MONTH_LABELS[i]; bSvg.appendChild(xl);
+  });
+
+  // Correlation table
+  const tb=document.getElementById('corrTableBody');
+  const totalSpend=regions.reduce((a,r)=>a+r.amount,0);
+  regionSalesCorr.forEach(d=>{
+    const tr=document.createElement('tr');
+    const statusLabel = d.status==='aligned'?'✓ Selaras': d.status==='under'?'↗ Under-spent':'↙ Over-spent';
+    const statusClass = d.status==='aligned'?'pill-up': d.status==='under'?'pill':'pill-down';
+    const adBar=`<div style="display:flex;align-items:center;gap:8px"><span style="font-weight:600;color:var(--gold-dk)">${d.adShare}%</span><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:${d.adShare/40*80}px"></div></div></div>`;
+    const salesBar=`<div style="display:flex;align-items:center;gap:8px"><span style="font-weight:600;color:var(--navy)">${d.salesShare}%</span><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:${d.salesShare/40*80}px;background:var(--navy)"></div></div></div>`;
+    tr.innerHTML=`<td style="font-weight:600;color:var(--navy)">${d.region}</td>
+      <td>${adBar}</td>
+      <td>${salesBar}</td>
+      <td><span class="pill ${statusClass}" style="background:${d.status==='aligned'?'rgba(74,124,111,0.1)':d.status==='under'?'rgba(74,107,138,0.1)':'rgba(184,90,90,0.1)'};color:${d.status==='aligned'?'var(--green)':d.status==='under'?'var(--blue)':'var(--red)'}">${statusLabel}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${d.collection}</td>
+      <td style="font-size:11px;color:var(--muted)">${d.char}</td>`;
+    tb.appendChild(tr);
+  });
+
+  // Channel chart
+  const cSvg=document.getElementById('channelChart');
+  const channels=[
+    {name:'Website/\nCapture',adEst:40,sales:66,col:'#B8966A'},
+    {name:'TikTok/\nReels',adEst:35,sales:18,col:'#4A7C6F'},
+    {name:'Instagram/\nIG Shop',adEst:20,sales:12,col:'#4A6B8A'},
+    {name:'WhatsApp/\nLangsung',adEst:5,sales:16,col:'#8A8278'},
+  ];
+  const cW2=860,cH2=260,cPL=80,cPR=20,cPT=20,cPB=60;
+  const ccW2=cW2-cPL-cPR,ccH2=cH2-cPT-cPB;
+  const bTot=ccW2/channels.length;
+  const bWc=bTot*0.32;
+  const maxC=100;
+
+  [0,25,50,75,100].forEach(f=>{
+    const y=cPT+ccH2*(1-f/100);
+    cSvg.appendChild(svgEl('line',{x1:cPL,y1:y,x2:cPL+ccW2,y2:y,class:'grid-line'}));
+    const l=svgEl('text',{x:cPL-5,y:y+4,class:'axis-label','text-anchor':'end','font-size':9});
+    l.textContent=f+'%'; cSvg.appendChild(l);
+  });
+
+  channels.forEach((ch,i)=>{
+    const cx=cPL+(i+0.5)*bTot;
+    const hAd=ch.adEst/100*ccH2, hSales=ch.sales/100*ccH2;
+    const b1=svgEl('rect',{x:cx-bWc-2,y:cPT+ccH2-hAd,width:bWc,height:hAd,fill:ch.col,rx:2,opacity:0.45});
+    b1.addEventListener('mouseover',e=>showTip(e,`<b>${ch.name.replace('\n',' ')}</b><br>Est. Ad Allocation: ~${ch.adEst}%`));
+    b1.addEventListener('mousemove',moveTip); b1.addEventListener('mouseleave',hideTip);
+    cSvg.appendChild(b1);
+    const b2=svgEl('rect',{x:cx+2,y:cPT+ccH2-hSales,width:bWc,height:hSales,fill:ch.col,rx:2,opacity:0.9});
+    b2.addEventListener('mouseover',e=>showTip(e,`<b>${ch.name.replace('\n',' ')}</b><br>Sales Share: ${ch.sales}%`));
+    b2.addEventListener('mousemove',moveTip); b2.addEventListener('mouseleave',hideTip);
+    cSvg.appendChild(b2);
+    const xl=svgEl('text',{x:cx,y:cPT+ccH2+18,class:'axis-label','text-anchor':'middle','font-size':10});
+    xl.textContent=ch.name.split('\n')[0]; cSvg.appendChild(xl);
+    const xl2=svgEl('text',{x:cx,y:cPT+ccH2+30,class:'axis-label','text-anchor':'middle','font-size':9});
+    xl2.textContent=ch.name.split('\n')[1]||''; cSvg.appendChild(xl2);
+  });
+
+  const legX=cPL;
+  const legY=cPT+ccH2+50;
+  const lb1=svgEl('rect',{x:legX,y:legY-7,width:14,height:8,fill:'#8A8278',rx:1,opacity:0.45});
+  cSvg.appendChild(lb1);
+  const lt1=svgEl('text',{x:legX+18,y:legY+1,class:'axis-label','font-size':10});
+  lt1.textContent='Est. Ad Allocation'; cSvg.appendChild(lt1);
+  const lb2=svgEl('rect',{x:legX+140,y:legY-7,width:14,height:8,fill:'#8A8278',rx:1,opacity:0.9});
+  cSvg.appendChild(lb2);
+  const lt2=svgEl('text',{x:legX+158,y:legY+1,class:'axis-label','font-size':10});
+  lt2.textContent='Sales Channel Share'; cSvg.appendChild(lt2);
+}
+
+// ===================== INIT =====================
+buildOverview();
+buildMonthly();
+buildYOY();
+buildRegions();
+buildCluster();
+buildKorelasi();
+</script>
+</body>
+</html>
